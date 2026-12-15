@@ -322,9 +322,12 @@ def _num(v: Any) -> float | None:
         if not s:
             return None
         try:
-            return float(s)
+            f = float(s)
         except ValueError:
             return None
+        # "nan"/"inf" are words, not quantities: float() accepts them, but
+        # isclose(nan, nan) is False, so identical strings never matched.
+        return f if math.isfinite(f) else None
     return None
 
 
